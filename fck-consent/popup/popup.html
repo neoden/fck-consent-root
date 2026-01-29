@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Fuck Consent</h1>
+
+    <div class="buttons">
+      <button id="nuke" class="btn btn-danger" title="Aggressively remove all suspicious popups">
+        Nuke Popups
+      </button>
+
+      <button id="fixScroll" class="btn btn-warning" title="Restore page scrolling">
+        Fix Scroll
+      </button>
+
+      <button id="toggleAuto" class="btn btn-toggle" title="Toggle automatic blocking">
+        <span class="status-indicator"></span>
+        <span class="label">Auto Mode</span>
+      </button>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

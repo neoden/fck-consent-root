@@ -277,6 +277,30 @@ const CONSENT_RULES = [
       "[id^='sp_message_overlay']"
     ],
     scrollLockClasses: []
+  },
+
+  // Google Funding Choices / Google CMP (used by AdSense sites)
+  // Verified DOM: div.fc-consent-root > div.fc-dialog-container > div.fc-dialog.fc-choice-dialog
+  // Scroll lock is inline `body { overflow: hidden }` — handled by fixScroll().
+  {
+    name: "GoogleFundingChoices",
+    selectors: [
+      ".fc-consent-root",
+      ".fc-dialog-container",
+      ".fc-dialog",
+      ".fc-choice-dialog",
+      ".fc-ab-root",
+      ".fc-ab-dialog",
+      "iframe[name='googlefcPresent']",
+      "iframe[name='googlefcInactive']",
+      "iframe[name='googlefcLoaded']",
+      "iframe[name='__tcfapiLocator']"
+    ],
+    overlaySelectors: [
+      ".fc-consent-root",
+      ".fc-dialog-overlay"
+    ],
+    scrollLockClasses: []
   }
 ];
 

@@ -284,7 +284,8 @@
     // Check known IDs/classes
     const suspiciousTerms = ['cookie', 'consent', 'gdpr', 'privacy', 'onetrust',
                             'cookiebot', 'didomi', 'truste', 'quantcast', 'klaro',
-                            'osano', 'iubenda', 'usercentrics'];
+                            'osano', 'iubenda', 'usercentrics', 'fc-consent',
+                            'fc-dialog', 'googlefc', 'fundingchoices'];
 
     for (const term of suspiciousTerms) {
       if (id.includes(term) || classes.includes(term)) {

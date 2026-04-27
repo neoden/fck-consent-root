@@ -43,4 +43,4 @@ Edit `rules/consent-rules.js`:
 
 ## Supported Frameworks
 
-CookieBot, OneTrust, Quantcast, Didomi, TrustArc, CookieLaw, Osano, Cookie Notice, GDPR Cookie Consent, Complianz, Termly, Klaro, Iubenda, Cookie Consent by Insites, Usercentrics, Admiral, Sourcepoint
+CookieBot, OneTrust, Quantcast, Didomi, TrustArc, CookieLaw, Osano, Cookie Notice, GDPR Cookie Consent, Complianz, Termly, Klaro, Iubenda, Cookie Consent by Insites, Usercentrics, Admiral, Sourcepoint, Google Funding Choices

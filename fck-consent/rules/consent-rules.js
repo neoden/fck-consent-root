@@ -266,17 +266,28 @@ const CONSENT_RULES = [
     scrollLockClasses: []
   },
 
-  // Sourcepoint
+  // Sourcepoint (used by The Guardian via sourcepoint.theguardian.com,
+  // Bild, Le Monde, Bloomberg, and many EU publishers)
   {
     name: "Sourcepoint",
     selectors: [
       "[id^='sp_message_container']",
-      ".sp_message_container"
+      ".sp_message_container",
+      "iframe[id^='sp_message_iframe']",
+      "iframe[src*='sourcepoint']",
+      "iframe[src*='/wrapperMessagingWithoutDetection']",
+      ".message-container",
+      "div.sp-message-open"
     ],
     overlaySelectors: [
-      "[id^='sp_message_overlay']"
+      "[id^='sp_message_overlay']",
+      ".sp_veil",
+      ".message-overlay"
     ],
-    scrollLockClasses: []
+    scrollLockClasses: [
+      "sp-message-open",
+      "sp-lock-scroll"
+    ]
   },
 
   // Google Funding Choices / Google CMP (used by AdSense sites)

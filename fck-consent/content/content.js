@@ -285,7 +285,8 @@
     const suspiciousTerms = ['cookie', 'consent', 'gdpr', 'privacy', 'onetrust',
                             'cookiebot', 'didomi', 'truste', 'quantcast', 'klaro',
                             'osano', 'iubenda', 'usercentrics', 'fc-consent',
-                            'fc-dialog', 'googlefc', 'fundingchoices'];
+                            'fc-dialog', 'googlefc', 'fundingchoices',
+                            'sourcepoint', 'sp_message', 'sp-message'];
 
     for (const term of suspiciousTerms) {
       if (id.includes(term) || classes.includes(term)) {

@@ -4,11 +4,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleAutoBtn = document.getElementById('toggleAuto');
   const statusEl = document.getElementById('status');
 
+  const removedEl = document.getElementById('removedCount');
+
   // Load current auto mode state
   chrome.storage.sync.get(['autoMode'], (result) => {
     const autoMode = result.autoMode !== false; // default true
     updateToggleButton(autoMode);
   });
+
+  // Show how many popups were removed on the active tab.
+  loadRemovedCount();
+
+  async function loadRemovedCount() {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab) return;
+      const key = 'removed_' + tab.id;
+      const data = await chrome.storage.session.get(key);
+      const n = data[key] || 0;
+      if (n > 0) {
+        removedEl.innerHTML =
+          '<span class="count">' + n + '</span> popup' + (n === 1 ? '' : 's') +
+          ' removed on this page';
+      } else {
+        removedEl.textContent = 'No popups removed on this page';
+      }
+    } catch (e) {
+      removedEl.textContent = '';
+    }
+  }
 
   // Nuke button
   nukeBtn.addEventListener('click', async () => {

@@ -49,32 +49,41 @@
   });
 
   function init() {
+    // In auto mode, only restore scroll when we actually removed a consent
+    // popup — otherwise fixScroll() would strip generic scroll-lock classes
+    // (overflow-hidden, modal-open, ...) off pages that have no popup at all.
+    function sweep() {
+      const removed = removeConsentPopups();
+      if (removed) {
+        fixScroll();
+        notifyRemoved(removed);
+      }
+    }
+
     // Run immediately
-    removeConsentPopups();
-    fixScroll();
+    sweep();
 
     // Run on DOM ready
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        removeConsentPopups();
-        fixScroll();
-      });
+      document.addEventListener('DOMContentLoaded', sweep);
     }
 
     // Run after full load (some popups load late)
     window.addEventListener('load', () => {
-      setTimeout(() => {
-        removeConsentPopups();
-        fixScroll();
-      }, 500);
+      setTimeout(sweep, 500);
     });
 
     // Watch for dynamically added popups
     setupMutationObserver();
   }
 
+  // Returns the number of popup/overlay elements removed, so callers can decide
+  // whether restoring scroll is warranted and how to notify the user. A count of
+  // 0 is falsy, so existing `if (removeConsentPopups())` guards keep working.
   function removeConsentPopups() {
-    if (!window.CONSENT_RULES) return;
+    if (!window.CONSENT_RULES) return 0;
+
+    let removedCount = 0;
 
     window.CONSENT_RULES.forEach(rule => {
       // Remove main popup elements
@@ -82,6 +91,7 @@
         try {
           document.querySelectorAll(selector).forEach(el => {
             el.remove();
+            removedCount++;
           });
         } catch (e) {
           // Invalid selector, skip
@@ -94,6 +104,7 @@
           try {
             document.querySelectorAll(selector).forEach(el => {
               el.remove();
+              removedCount++;
             });
           } catch (e) {
             // Invalid selector, skip
@@ -109,6 +120,8 @@
         });
       }
     });
+
+    return removedCount;
   }
 
   function nukeAllPopups() {
@@ -265,7 +278,13 @@
         // Debounce to avoid running too often
         clearTimeout(window._consentCheckTimeout);
         window._consentCheckTimeout = setTimeout(() => {
-          removeConsentPopups();
+          // Same gate as init(): only unlock scroll if a late-injected popup
+          // was actually removed.
+          const removed = removeConsentPopups();
+          if (removed) {
+            fixScroll();
+            notifyRemoved(removed);
+          }
         }, 100);
       }
     });
@@ -335,6 +354,34 @@
       }
     `;
     document.head?.appendChild(style);
+  }
+
+  // --- Removal notification (badge + popup) ---------------------------------
+  // We deliberately do NOT render anything into the page — the whole point of
+  // this extension is to take clutter OUT of the DOM, not add our own. The
+  // content script only reports a count to the service worker, which owns the
+  // toolbar badge and the count the popup reads.
+
+  let removedTotal = 0; // running total for this page (top frame only)
+
+  function notifyRemoved(count) {
+    // Report only from the top document. A popup removed from the top frame is
+    // already counted here; iframe sub-removals (all_frames: true) would
+    // double-count the same popup.
+    if (window.top !== window) return;
+    if (!count) return;
+
+    removedTotal += count;
+
+    // Best-effort, fire-and-forget. Swallow both the sync "extension context
+    // invalidated" throw (during reload/teardown) and the async no-receiver
+    // rejection (worker briefly unavailable).
+    try {
+      const p = chrome.runtime.sendMessage({ action: 'removed', total: removedTotal });
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {
+      // nothing to do
+    }
   }
 
   // Initialize if auto mode is enabled (checked at top of script)

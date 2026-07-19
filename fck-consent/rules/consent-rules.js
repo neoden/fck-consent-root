@@ -276,13 +276,11 @@ const CONSENT_RULES = [
       "iframe[id^='sp_message_iframe']",
       "iframe[src*='sourcepoint']",
       "iframe[src*='/wrapperMessagingWithoutDetection']",
-      ".message-container",
       "div.sp-message-open"
     ],
     overlaySelectors: [
       "[id^='sp_message_overlay']",
-      ".sp_veil",
-      ".message-overlay"
+      ".sp_veil"
     ],
     scrollLockClasses: [
       "sp-message-open",
